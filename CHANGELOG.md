@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.0.2] - 2026-12-11
+
+### Fixed
+- Destinataires séparés par `;` au lieu de `,` dans le lien `mailto:` : le client
+  lourd Outlook (Microsoft 365) ne reconnaissait pas la virgule comme séparateur.
+
+### Security
+- Bouton réservé aux techniciens : interface centrale + droit de mise à jour des
+  tickets (`Ticket::canUpdate()`) + `canUpdateItem()`. Le demandeur d'un ticket
+  (interface simplifiée ou profil sans droit de modification) ne voit plus le bouton.
+
 ## [1.0.1] - 2026-11-07
 
 ### Changed

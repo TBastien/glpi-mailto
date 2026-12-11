@@ -14,7 +14,7 @@
  * @license   https://www.gnu.org/licenses/gpl-2.0.html GPL-2.0-or-later
  */
 
-define('PLUGIN_MAILTO_VERSION', '1.0.1');
+define('PLUGIN_MAILTO_VERSION', '1.0.2');
 
 // Minimum GLPI version (inclusive) and maximum (exclusive)
 define('PLUGIN_MAILTO_MIN_GLPI_VERSION', '11.0.0');

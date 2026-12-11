@@ -42,8 +42,16 @@ function plugin_mailto_pre_show_item(array $params)
         return;
     }
 
-    // Reserved to people who can act on the ticket (techs, admins).
-    if (!$item->canUpdateItem()) {
+    // Reserved to technicians (people who can act on the ticket).
+    // canUpdateItem() alone is not enough: it returns true for the ticket's own
+    // requester (helpdesk interface, or Ticket::canRequesterUpdateItem() in the
+    // central interface). Require the central interface AND a real ticket
+    // update-type right (static Ticket::canUpdate()).
+    if (
+        Session::getCurrentInterface() !== 'central'
+        || !Ticket::canUpdate()
+        || !$item->canUpdateItem()
+    ) {
         return;
     }
 
@@ -88,7 +96,11 @@ function plugin_mailto_build_mailto(Ticket $ticket): string
     $subject = sprintf('[%s #%07d] %s', $tag, $id, $title);
     $subject = trim($subject);
 
-    return 'mailto:' . implode(',', $recipients)
+    // Recipients are separated with ";" rather than the RFC 6068 ",":
+    // the Outlook desktop client (Microsoft 365) only splits on ";" by default
+    // and treats "a@x,b@y" as a single invalid address. ";" is also accepted
+    // by Thunderbird and Apple Mail.
+    return 'mailto:' . implode(';', $recipients)
         . '?subject=' . rawurlencode($subject);
 }
 
